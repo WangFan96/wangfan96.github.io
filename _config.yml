@@ -1,7 +1,7 @@
 # Site settings
 title: Big Cat #你博客的标题
 SEOTitle: Big Cat的博客 #显示在浏览器上搜索的时候显示的标题
-header-img: img/post-bg-desk.jpg #显示在首页的背景图片
+header-img: img/VanGogh/水面.jpg #显示在首页的背景图片
 email: wangfan125225@gmail.com
 description: "Every failure is leading towards success." #网站介绍
 keyword: "Blog, EIO, Julia, SE, Python, Matlab, Obsidian" #关键词
