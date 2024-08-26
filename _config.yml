@@ -12,17 +12,17 @@ github_repo: "https://github.com/qiubaiying/wangfan96.github.io.git" # you code 
 # Sidebar settings
 sidebar: true     # 是否开启侧边栏.
 sidebar-about-description: "Goals determine what you going to be!"   # "说点装逼的话。。。"
-sidebar-avatar: /img/about-BY-gentle.jpg      # 你的个人头像 这里你可以改成我在img文件夹中的两张备用照片 img/avatar-m 或 avatar-g
+sidebar-avatar: /img/bigcat.jpg      # 你的个人头像 这里你可以改成我在img文件夹中的两张备用照片 img/avatar-m 或 avatar-g
 
 
 
 # SNS settings  展示你的社交账号
 RSS: false
 # weibo_username:     qiubaiying
-zhihu_username:     qiubaiying
-github_username:    qiubaiying
-facebook_username:  baiying.qiu.7
-jianshu_username:   e71990ada2fd
+# zhihu_username:     qiubaiying
+# github_username:     wangfan96
+# facebook_username:  baiying.qiu.7
+# jianshu_username:   e71990ada2fd
 #twitter_username:   qiubaiying
 
 
