@@ -1,20 +1,18 @@
 # Site settings
 title: Big Cat #你博客的标题
-SEOTitle: Big Cat的博客   #显示在浏览器上搜索的时候显示的标题
+SEOTitle: Big Cat的博客 #显示在浏览器上搜索的时候显示的标题
 header-img: img/post-bg-desk.jpg #显示在首页的背景图片
 email: wangfan125225@gmail.com
 description: "Every failure is leading towards success." #网站介绍
-keyword: "Blog, EIO, Julia, SE, Python, Matlab, Obsidian"  #关键词
-url: "http://wangfan96.github.io"          # your host, for absolute URL
-baseurl: ""      # for example, '/blog' if your blog hosted on 'host/blog' 不用填
+keyword: "Blog, EIO, Julia, SE, Python, Matlab, Obsidian" #关键词
+url: "http://wangfan96.github.io" # your host, for absolute URL
+baseurl: "" # for example, '/blog' if your blog hosted on 'host/blog' 不用填
 github_repo: "https://github.com/qiubaiying/wangfan96.github.io.git" # you code repository
 
 # Sidebar settings
-sidebar: true     # 是否开启侧边栏.
-sidebar-about-description: "Goals determine what you going to be!"   # "说点装逼的话。。。"
-sidebar-avatar: /img/bigcat.jpg      # 你的个人头像 这里你可以改成我在img文件夹中的两张备用照片 img/avatar-m 或 avatar-g
-
-
+sidebar: true # 是否开启侧边栏.
+sidebar-about-description: "Goals determine what you going to be!" # "说点装逼的话。。。"
+sidebar-avatar: /img/bigcat.jpg # 你的个人头像 这里你可以改成我在img文件夹中的两张备用照片 img/avatar-m 或 avatar-g
 
 # SNS settings  展示你的社交账号
 RSS: false
@@ -25,24 +23,16 @@ RSS: false
 # jianshu_username:   e71990ada2fd
 #twitter_username:   qiubaiying
 
-
-
-
 # Build settings
 # from 2016, 'pygments' is unsupported on GitHub Pages. Use 'rouge' for highlighting instead.
 permalink: pretty
 paginate: 10
-exclude: ["less","node_modules","Gruntfile.js","package.json","README.md"]
-anchorjs: true                          # if you want to customize anchor. check out line:181 of `post.html`
-
-
+exclude: ["less", "node_modules", "Gruntfile.js", "package.json", "README.md"]
+anchorjs: true # if you want to customize anchor. check out line:181 of `post.html`
 
 # Gems
 # from PR#40, to support local preview for Jekyll 3.0
 gems: [jekyll-paginate]
-
-
-
 
 # Markdown settings
 # replace redcarpet to kramdown,
@@ -51,44 +41,25 @@ gems: [jekyll-paginate]
 markdown: kramdown
 highlighter: rouge
 kramdown:
-  input: GFM                            # use Github Flavored Markdown !important
-
-
+  input: GFM # use Github Flavored Markdown !important
 
 # 评论系统
 # Disqus（https://disqus.com/）
-disqus_username: wangfan96
+# disqus_username: wangfan96
 
 # Gitalk
 gitalk:
-  enable: true    #是否开启Gitalk评论
-  clientID: f2c84e7629bb1446c1a4                            #生成的clientID
-  clientSecret: ca6d6139d1e1b8c43f8b2e19492ddcac8b322d0d    #生成的clientSecret
-  repo: wangfan96.github.io    #仓库名称
-  owner: wangfan96    #github用户名
+  enable: true #是否开启Gitalk评论
+  clientID: f2c84e7629bb1446c1a4 #生成的clientID
+  clientSecret: ca6d6139d1e1b8c43f8b2e19492ddcac8b322d0d #生成的clientSecret
+  repo: wangfan96.github.io #仓库名称
+  owner: wangfan96 #github用户名
   admin: wangfan
   distractionFreeMode: true #是否启用类似FB的阴影遮罩
 
-
-# 统计
-
-# Analytics settings
-# Baidu Analytics
-# ba_track_id: b50bf2b12b5338a1845e33832976fd68
-
-# # Google Analytics
-# ga_track_id: 'UA-90855596-1'            # Format: UA-xxxxxx-xx
-# ga_domain: qiubaiying.top               # 默认的是 auto, 这里我是自定义了的域名，你如果没有自己的域名，需要改成auto
-
-
-
-
-
 # Featured Tags
-featured-tags: true                     # 是否使用首页标签
-featured-condition-size: 0             # 相同标签数量大于这个数，才会出现在首页
-
-
+featured-tags: true # 是否使用首页标签
+featured-condition-size: 0 # 相同标签数量大于这个数，才会出现在首页
 
 # Progressive Web Apps
 chrome-tab-theme-color: "#000000"
