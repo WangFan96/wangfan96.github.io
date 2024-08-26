@@ -15,7 +15,7 @@ macro bind(def, element)
 end
 
 # ╔═╡ 69572c4c-01ec-420a-8f72-fd54a8ea9a22
-md"
+
 ```
 layout:     post
 title:      julia 基础 1
@@ -27,7 +27,7 @@ catalog: true
 tags:
     - Julia
 ```
-"
+
 
 # ╔═╡ 14158eb0-d45c-11ea-088f-330e45412320
 a = 2
@@ -384,7 +384,7 @@ project_hash = "da39a3ee5e6b4b0d3255bfef95601890afd80709"
 """
 
 # ╔═╡ Cell order:
-# ╟─69572c4c-01ec-420a-8f72-fd54a8ea9a22
+# ╠═69572c4c-01ec-420a-8f72-fd54a8ea9a22
 # ╠═03664f5c-d45c-11ea-21b6-91cd647a07aa
 # ╠═14158eb0-d45c-11ea-088f-330e45412320
 # ╠═2ed4bb92-d45c-11ea-0b31-2d8e32ce7b44
