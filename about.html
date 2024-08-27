@@ -13,15 +13,17 @@ header-img: "img/VanGogh/吃饭.jpg"
 
 <!-- Chinese Version -->
 <div class="zh post-container">
+  <!--copied from markdown -->
+  <blockquote>
+    <p>
+      冰冻三尺 非一日之寒<br />
+      积土成山 非斯须之作
+    </p>
+  </blockquote>
 
-    <!--copied from markdown -->
-    <blockquote><p>冰冻三尺 非一日之寒<br>
-    积土成山 非斯须之作</p></blockquote>
+  <p>Hey，我是<strong>王帆</strong>，这里记录我的一些笔记。</p>
 
-    <p>Hey，我是<strong>王帆</strong>，这里记录我的一些笔记。</p>
-
-    <p></p>
-
+  <p></p>
 </div>
 
 <!-- English Version -->
@@ -47,43 +49,40 @@ header-img: "img/VanGogh/吃饭.jpg"
 
 <!-- Handle Language Change -->
 <script type="text/javascript">
-    // get nodes
-    var $zh = document.querySelector(".zh");
-    var $en = document.querySelector(".en");
-    var $select = document.querySelector("select");
+  // get nodes
+  var $zh = document.querySelector(".zh");
+  var $en = document.querySelector(".en");
+  var $select = document.querySelector("select");
 
-    // bind hashchange event
-    window.addEventListener('hashchange', _render);
+  // bind hashchange event
+  window.addEventListener("hashchange", _render);
 
-    // handle render
-    function _render(){
-        var _hash = window.location.hash;
-        // en
-        if(_hash == "#en"){
-            $select.selectedIndex = 1;
-            $en.style.display = "block";
-            $zh.style.display = "none";
-        // zh by default
-        }else{
-            // not trigger onChange, otherwise cause a loop call.
-            $select.selectedIndex = 0;
-            $zh.style.display = "block";
-            $en.style.display = "none";
-        }
+  // handle render
+  function _render() {
+    var _hash = window.location.hash;
+    // en
+    if (_hash == "#en") {
+      $select.selectedIndex = 1;
+      $en.style.display = "block";
+      $zh.style.display = "none";
+      // zh by default
+    } else {
+      // not trigger onChange, otherwise cause a loop call.
+      $select.selectedIndex = 0;
+      $zh.style.display = "block";
+      $en.style.display = "none";
     }
+  }
 
-    // handle select change
-    function onLanChange(index){
-        if(index == 0){
-            window.location.hash = "#zh"
-        }else{
-            window.location.hash = "#en"
-        }
+  // handle select change
+  function onLanChange(index) {
+    if (index == 0) {
+      window.location.hash = "#zh";
+    } else {
+      window.location.hash = "#en";
     }
+  }
 
-    // init
-    _render();
+  // init
+  _render();
 </script>
-
-
-
