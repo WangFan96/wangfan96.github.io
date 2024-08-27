@@ -4,7 +4,7 @@ SEOTitle: Big Cat的博客 #显示在浏览器上搜索的时候显示的标题
 header-img: img/VanGogh/水面.jpg #显示在首页的背景图片
 email: wangfan125225@gmail.com
 description: "完成比完美更重要。" #网站介绍
-keyword: "Blog, EIO, Julia, SE, Python, Matlab, Obsidian" #关键词
+keyword: "Blog, EIO, Julia, SE, Python, Matlab, Obsidian, Markdown" #关键词
 url: "http://wangfan96.github.io" # your host, for absolute URL
 baseurl: "" # for example, '/blog' if your blog hosted on 'host/blog' 不用填
 github_repo: "https://github.com/qiubaiying/wangfan96.github.io.git" # you code repository
