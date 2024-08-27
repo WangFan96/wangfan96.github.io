@@ -1,5 +1,4 @@
-# Markdown基本要素
-
+---
 layout:     post
 title:      Markdown基本要素
 subtitle:   字符串
@@ -8,9 +7,10 @@ author:     wangfan
 header-img: img/VanGogh/大桥.jpg
 catalog: true
 tags:
-
     - Markdown
+---
 
+# Markdown基本要素
 ## 什么是 Markdown?
 
 Markdown 是一种文本格式。你可以用它来控制文档的显示。使用 markdown，你可以创建粗体的文字，斜体的文字，添加图片，并且创建列表 等等。基本上来讲，Markdown 就是普通的文字加上 # 或者 * 等符号。
