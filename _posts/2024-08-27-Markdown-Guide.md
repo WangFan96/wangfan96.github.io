@@ -1,7 +1,7 @@
 ---
 layout:     post
 title:      Markdown基本要素
-subtitle:   字符串
+subtitle:   markdown速查
 date:       2024-08-27
 author:     wangfan
 header-img: img/VanGogh/大桥.jpg
