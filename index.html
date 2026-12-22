@@ -1,42 +1,311 @@
 ---
-layout: page
-description: ""
+layout: default
+description: "完成比完美更重要 — 王帆的个人主页、技术笔记与梵高夜色画廊。"
 ---
 
-{% for post in paginator.posts %}
-<div class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-        <h2 class="post-title">
-            {{ post.title }}
-        </h2>
-        {% if post.subtitle %}
-        <h3 class="post-subtitle">
-            {{ post.subtitle }}
-        </h3>
-        {% endif %}
-        <div class="post-content-preview">
-            {{ post.content | strip_html | truncate:200 }}
-        </div>
-    </a>
-    <p class="post-meta">
-        Posted by {% if post.author %}{{ post.author }}{% else %}{{ site.title }}{% endif %} on {{ post.date | date: "%B %-d, %Y" }}
-    </p>
-</div>
-<hr>
-{% endfor %}
+<!-- Cinematic Interactive Hero -->
+<section class="atelier-hero" id="hero-section">
+  <div class="hero-canvas-stage" aria-hidden="true">
+    <div class="hero-painting is-visible" id="hero-painting-a" style="background-image: url('{{ site.baseurl }}/{{ site.header-img }}');"></div>
+    <div class="hero-painting" id="hero-painting-b"></div>
+  </div>
+  <div class="hero-scrim" aria-hidden="true"></div>
+  <canvas id="starlight-canvas" aria-hidden="true"></canvas>
 
-<!-- Pager -->
-{% if paginator.total_pages > 1 %}
-<ul class="pager">
-    {% if paginator.previous_page %}
-    <li class="previous">
-        <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
-    </li>
+  <div class="atelier-container hero-layout">
+    <div class="hero-copy">
+      <p class="hero-eyebrow">Wang Fan · Personal Archive</p>
+      <h1 class="hero-title">{{ site.title }}</h1>
+      <p class="hero-subtitle-cn">王帆的数字画室与技术笔记</p>
+      <div class="hero-motto">
+        {{ site.description }}
+        <span class="hero-motto__en">{{ site.sidebar-about-description }}</span>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn-atelier btn-atelier--primary" href="#notes">
+          <span>浏览笔记</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="m19 12-7 7-7-7"></path>
+          </svg>
+        </a>
+        <a class="btn-atelier btn-atelier--glass" href="{{ site.baseurl }}/about/">关于我</a>
+        <button type="button" class="btn-atelier btn-atelier--glass" id="hero-shuffle-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+          <span>换一幅梵高</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-portrait-wrap">
+      <aside class="hero-portrait-card" id="hero-portrait-card" aria-label="博主名片">
+        <div class="portrait-frame">
+          <img src="{{ site.sidebar-avatar | prepend: site.baseurl }}" alt="Big Cat — 王帆的头像" width="340" height="306">
+          <span class="portrait-frame__caption">Big Cat · Studio</span>
+        </div>
+
+        <div class="portrait-meta">
+          <div class="portrait-meta__name">
+            <h2>王帆</h2>
+            <span class="portrait-meta__handle">@WangFan96</span>
+          </div>
+          <p class="portrait-meta__bio">
+            聚焦实证产业组织（EIO）、Julia / Python 科学计算与现代效率工作流，记录从思考到落地的每一步。
+          </p>
+
+          <div class="portrait-stats">
+            <div class="portrait-stat">
+              <span class="portrait-stat__num">{{ site.posts.size }}</span>
+              <span class="portrait-stat__label">精选笔记</span>
+            </div>
+            <div class="portrait-stat">
+              <span class="portrait-stat__num">{{ site.tags.size }}</span>
+              <span class="portrait-stat__label">技术标签</span>
+            </div>
+            <div class="portrait-stat">
+              <span class="portrait-stat__num">39</span>
+              <span class="portrait-stat__label">梵高馆藏</span>
+            </div>
+          </div>
+
+          <div class="portrait-links">
+            <a class="portrait-link-chip" href="https://github.com/{{ site.github_username | default: 'WangFan96' }}" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            {% if site.email %}
+            <a class="portrait-link-chip" href="mailto:{{ site.email }}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <polyline points="3 7 12 13 21 7"></polyline>
+              </svg>
+              <span>Email</span>
+            </a>
+            {% endif %}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Hero Bottom Utility Bar -->
+  <div class="hero-footer-bar">
+    <div class="atelier-container hero-footer-bar__inner">
+      <a class="scroll-cue" href="#notes">
+        <span class="scroll-cue__line"></span>
+        <span>Scroll to explore</span>
+      </a>
+
+      <div class="painting-switcher" id="painting-switcher" aria-label="切换首页梵高背景画作">
+        <div class="painting-switcher__meta">
+          <span class="painting-switcher__label">Van Gogh Backdrop</span>
+          <span class="painting-switcher__title" id="current-painting-title">《水面》 · 梵高馆藏</span>
+        </div>
+        <div class="painting-switcher__controls">
+          <button type="button" class="painting-ctrl-btn" id="painting-prev" aria-label="上一幅画作" title="上一幅画">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button type="button" class="painting-ctrl-btn" id="painting-next" aria-label="下一幅画作" title="下一幅画">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Research & Craft Strip -->
+<section class="atelier-section atelier-section--compact" aria-label="关注领域">
+  <div class="atelier-container">
+    <div class="craft-strip" data-reveal>
+      <div class="craft-item">
+        <span class="craft-item__index">01 / RESEARCH</span>
+        <h2 class="craft-item__title">Empirical IO</h2>
+        <p class="craft-item__desc">关注实证产业组织、结构估计与定量经济模型的方法论沉淀。</p>
+      </div>
+      <div class="craft-item">
+        <span class="craft-item__index">02 / COMPUTING</span>
+        <h2 class="craft-item__title">Julia &amp; MATLAB</h2>
+        <p class="craft-item__desc">高性能数值计算、交互式 Pluto 笔记本与科学仿真代码实践。</p>
+      </div>
+      <div class="craft-item">
+        <span class="craft-item__index">03 / WORKFLOW</span>
+        <h2 class="craft-item__title">Python &amp; WSL</h2>
+        <p class="craft-item__desc">从 Linux 子系统、VS Code 到自动化数据处理与工程配置。</p>
+      </div>
+      <div class="craft-item">
+        <span class="craft-item__index">04 / WRITING</span>
+        <h2 class="craft-item__title">Obsidian &amp; Markdown</h2>
+        <p class="craft-item__desc">用清晰的文字和知识网络对抗遗忘，先完成，再不断打磨。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Selected Notes & Posts -->
+<section class="atelier-section" id="notes">
+  <div class="atelier-container">
+    <div class="section-header" data-reveal>
+      <div>
+        <p class="section-eyebrow">Journal &amp; Technical Notes</p>
+        <h2 class="section-title">最新笔记</h2>
+        <p class="section-subtitle">记录工具配置、科学计算实验与写作指南。支持按标签即时筛选。</p>
+      </div>
+
+      <div class="tag-filter-bar" id="home-tag-filter" role="group" aria-label="按标签筛选文章">
+        <button type="button" class="filter-pill is-active" data-filter="all">
+          <span>全部</span>
+          <span class="filter-pill__count">{{ paginator.posts.size }}</span>
+        </button>
+        {% for tag in site.tags %}
+        <button type="button" class="filter-pill" data-filter="{{ tag[0] | downcase }}">
+          <span>{{ tag[0] }}</span>
+          <span class="filter-pill__count">{{ tag[1].size }}</span>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="posts-grid" id="posts-grid">
+      {% for post in paginator.posts %}
+        {% assign is_pluto = false %}
+        {% if post.path contains '.jl.html' or post.url contains 'julia-demo' %}
+          {% assign is_pluto = true %}
+        {% endif %}
+
+        {% if is_pluto %}
+          {% assign card_title = "Julia Demo · Pluto Notebook" %}
+          {% assign card_subtitle = "交互式 Pluto.jl 数学计算与编程入门演示" %}
+          {% assign card_img = "img/VanGogh/星空.jpg" %}
+          {% assign card_excerpt = "基于 Pluto.jl 导出的交互式 Julia 笔记本，通过直观的数学函数与滑块示例演示 Julia 的响应式计算体验。" %}
+          {% assign card_tags_str = "julia" %}
+          {% assign card_mins = 5 %}
+        {% else %}
+          {% assign card_title = post.title %}
+          {% assign card_subtitle = post.subtitle %}
+          {% assign card_img = post.header-img | default: site.header-img %}
+          {% assign card_excerpt = post.content | strip_html | strip_newlines | truncate: 145 %}
+          {% assign card_tags_str = post.tags | join: "," | downcase %}
+          {% assign card_words = post.content | strip_html | size %}
+          {% assign card_mins = card_words | divided_by: 360 | plus: 1 %}
+        {% endif %}
+
+        <article class="post-card{% if forloop.first %} post-card--featured{% endif %}" data-tags="{{ card_tags_str }}" data-reveal>
+          <a class="post-card__media" href="{{ post.url | prepend: site.baseurl }}">
+            <img class="post-card__img" src="{{ site.baseurl }}/{{ card_img }}" alt="{{ card_title }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+            <div class="post-card__media-overlay"></div>
+            {% if forloop.first %}
+            <span class="post-card__badge">Featured Note</span>
+            {% elsif is_pluto %}
+            <span class="post-card__badge">Interactive Notebook</span>
+            {% endif %}
+          </a>
+
+          <div class="post-card__body">
+            <div class="post-card__meta">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
+              <span class="post-card__dot"></span>
+              <span>约 {{ card_mins }} 分钟</span>
+            </div>
+
+            <a href="{{ post.url | prepend: site.baseurl }}">
+              <h3 class="post-card__title">{{ card_title }}</h3>
+              {% if card_subtitle and card_subtitle != "" %}
+              <p class="post-card__subtitle">{{ card_subtitle }}</p>
+              {% endif %}
+              <p class="post-card__excerpt">{{ card_excerpt }}</p>
+            </a>
+
+            <div class="post-card__footer">
+              <div class="post-card__tags">
+                {% if is_pluto %}
+                  <span class="tag-chip">#Julia</span>
+                  <span class="tag-chip">#Pluto</span>
+                {% else %}
+                  {% for tag in post.tags %}
+                  <span class="tag-chip">#{{ tag }}</span>
+                  {% endfor %}
+                {% endif %}
+              </div>
+              <a class="post-card__read" href="{{ post.url | prepend: site.baseurl }}">
+                <span>阅读</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    {% if paginator.total_pages > 1 %}
+    <nav class="atelier-pager" aria-label="文章分页">
+      {% if paginator.previous_page %}
+      <a class="pager-btn" href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">← 较新文章</a>
+      {% else %}
+      <span></span>
+      {% endif %}
+      {% if paginator.next_page %}
+      <a class="pager-btn" href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">更早文章 →</a>
+      {% endif %}
+    </nav>
     {% endif %}
-    {% if paginator.next_page %}
-    <li class="next">
-        <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
-    </li>
-    {% endif %}
-</ul>
-{% endif %}
+  </div>
+</section>
+
+<!-- Interactive Van Gogh Gallery Strip -->
+<section class="atelier-section gallery-section" id="gallery">
+  <div class="atelier-container">
+    <div class="section-header" data-reveal>
+      <div>
+        <p class="section-eyebrow">Curated Inspiration · 39 Works in Archive</p>
+        <h2 class="section-title">梵高画廊</h2>
+        <p class="section-subtitle">精选仓库中珍藏的梵高画作。点击任意画作可全屏赏析，或一键设为首页背景（会自动记住你的偏好）。</p>
+      </div>
+
+      <div class="gallery-controls">
+        <button type="button" class="gallery-nav-btn" id="gallery-scroll-prev" aria-label="向左滚动画廊">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" class="gallery-nav-btn" id="gallery-scroll-next" aria-label="向右滚动画廊">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="gallery-track" id="gallery-track" data-reveal>
+      <!-- Populated & hydrated by js/atelier.js from the verified img/VanGogh collection -->
+    </div>
+  </div>
+</section>
+
+<!-- Artwork Lightbox Modal -->
+<div class="atelier-modal" id="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="梵高画作赏析">
+  <div class="atelier-modal__backdrop" data-lightbox-close></div>
+  <div class="lightbox-card">
+    <div class="lightbox-media">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+    <div class="lightbox-bar">
+      <div>
+        <h3 class="lightbox-bar__title" id="lightbox-title">《水面》</h3>
+        <p class="lightbox-bar__sub" id="lightbox-sub">Vincent van Gogh Collection · img/VanGogh/水面.jpg</p>
+      </div>
+      <div class="lightbox-bar__actions">
+        <button type="button" class="btn-atelier btn-atelier--primary" id="lightbox-set-hero">设为首页背景</button>
+        <button type="button" class="btn-atelier btn-atelier--glass" data-lightbox-close style="color: var(--text-primary); border-color: var(--border-medium); background: var(--bg-surface);">关闭</button>
+      </div>
+    </div>
+  </div>
+</div>

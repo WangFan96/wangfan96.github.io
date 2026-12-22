@@ -1,88 +1,81 @@
 ---
 layout: page
 title: "About"
-description: "Hey, this is BigCat."
+eyebrow: "Profile & Colophon"
+description: "Hey, this is BigCat — 王帆的个人主页与数字笔记空间。"
 header-img: "img/VanGogh/吃饭.jpg"
 ---
 
-<!-- Language Selector -->
-<!-- <select class="sel-lang" onchange= "onLanChange(this.options[this.options.selectedIndex].value)">
-    <option value="0" selected> 中文 Chinese </option>
-    <option value="1"> 英文 English </option>
-</select> -->
+<div class="about-grid">
+  <aside class="about-sidebar-card" data-reveal>
+    <img class="about-sidebar-card__avatar" src="{{ site.sidebar-avatar | prepend: site.baseurl }}" alt="Big Cat 头像" width="266" height="266">
+    <h2 class="about-sidebar-card__name">王帆 · Big Cat</h2>
+    <p class="about-sidebar-card__role">{{ site.description }}</p>
 
-<!-- Chinese Version -->
-<div class="zh post-container">
-  <!--copied from markdown -->
-  <blockquote>
-    <p>
-      冰冻三尺 非一日之寒<br />
-      积土成山 非斯须之作
-    </p>
-  </blockquote>
+    <div class="about-contact-list">
+      {% if site.github_username %}
+      <a class="about-contact-item" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.42.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+        </svg>
+        <span>github.com/{{ site.github_username }}</span>
+      </a>
+      {% endif %}
+      {% if site.email %}
+      <a class="about-contact-item" href="mailto:{{ site.email }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+          <polyline points="3 7 12 13 21 7"></polyline>
+        </svg>
+        <span>{{ site.email }}</span>
+      </a>
+      {% endif %}
+      <a class="about-contact-item" href="{{ site.baseurl }}/tags/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+          <line x1="7" y1="7" x2="7.01" y2="7"></line>
+        </svg>
+        <span>共 {{ site.posts.size }} 篇文章 · {{ site.tags.size }} 个标签</span>
+      </a>
+    </div>
+  </aside>
 
-  <p>Hey，我是<strong>王帆</strong>，这里记录我的一些笔记。</p>
+  <div class="atelier-prose" data-reveal>
+    <blockquote class="about-quote">
+      冰冻三尺，非一日之寒；<br>
+      积土成山，非斯须之作。
+    </blockquote>
 
-  <p></p>
+    <p>Hey，我是<strong>王帆</strong>（Big Cat），欢迎来到我的个人主页。这里记录我日常的学习笔记、计算实验、工具折腾心得与阶段性思考。</p>
+
+    <p>我相信「<strong>完成比完美更重要</strong>」——先写下第一行代码、记录第一篇笔记，在长期的迭代中慢慢打磨出清晰的结构与直觉。</p>
+
+    <h2>关注方向与工具栈</h2>
+
+    <div class="about-domains">
+      <div class="domain-tile">
+        <span class="domain-tile__tag">Economics</span>
+        <h3 class="domain-tile__title">实证产业组织 (EIO)</h3>
+        <p class="domain-tile__text">结构计量建模、市场竞争分析与数值求解方法。</p>
+      </div>
+      <div class="domain-tile">
+        <span class="domain-tile__tag">Computing</span>
+        <h3 class="domain-tile__title">Julia · Python · MATLAB</h3>
+        <p class="domain-tile__text">科学计算、Pluto 交互式笔记本与数据分析脚本。</p>
+      </div>
+      <div class="domain-tile">
+        <span class="domain-tile__tag">Environment</span>
+        <h3 class="domain-tile__title">WSL · Linux · VS Code</h3>
+        <p class="domain-tile__text">跨平台高效开发环境搭建与命令行工作流。</p>
+      </div>
+      <div class="domain-tile">
+        <span class="domain-tile__tag">Knowledge</span>
+        <h3 class="domain-tile__title">Obsidian · Markdown</h3>
+        <p class="domain-tile__text">个人知识库维护、结构化写作与长期复盘。</p>
+      </div>
+    </div>
+
+    <h2>关于本站</h2>
+    <p>本站托管于 GitHub Pages（Jekyll），视觉灵感源自仓库中收藏的一组梵高画作。你可以在首页右下角或「<a href="{{ site.baseurl }}/#gallery">梵高画廊</a>」自由切换背景画作，也可以使用快捷键 <code>⌘K</code>（或 <code>Ctrl+K</code>）随时搜索站内笔记。</p>
+  </div>
 </div>
-
-<!-- English Version -->
-<!-- <div class="en post-container">
-    <blockquote><p>Yet another iOS Developer. <br>
-    Yet another Life-long Student.</p></blockquote>
-
-    <p>Hi, I am <strong>Baiying Qiu</strong>，you can call me <strong>BY</strong>. I am an iOS software engineer and currently working in Xiamen</p>
-
-    <p>This is my personal blog, through making Github Pages and Jekyll.My GitHub  👉 <a href="http://github.com/qiubaiying">Github·BY</a>.</p>
-
-    <p>I am a sports enthusiast, I like fitness, running and boxing.</p>
-
-    <h5>Talks</h5>
-
-    <ul>
-    <li><a href="https://github.com">GitHub</a></li>
-    <li><a href="http://jekyll.com.cn/">jekyll</a></li>
-    <li><a href="https://pages.github.com/">GitHub Pages</a></li>
-    <li><a href="https://qiubaiying.github.io">BY</a></li>
-    </ul>
-</div> -->
-
-<!-- Handle Language Change -->
-<script type="text/javascript">
-  // get nodes
-  var $zh = document.querySelector(".zh");
-  var $en = document.querySelector(".en");
-  var $select = document.querySelector("select");
-
-  // bind hashchange event
-  window.addEventListener("hashchange", _render);
-
-  // handle render
-  function _render() {
-    var _hash = window.location.hash;
-    // en
-    if (_hash == "#en") {
-      $select.selectedIndex = 1;
-      $en.style.display = "block";
-      $zh.style.display = "none";
-      // zh by default
-    } else {
-      // not trigger onChange, otherwise cause a loop call.
-      $select.selectedIndex = 0;
-      $zh.style.display = "block";
-      $en.style.display = "none";
-    }
-  }
-
-  // handle select change
-  function onLanChange(index) {
-    if (index == 0) {
-      window.location.hash = "#zh";
-    } else {
-      window.location.hash = "#en";
-    }
-  }
-
-  // init
-  _render();
-</script>

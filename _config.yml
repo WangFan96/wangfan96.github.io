@@ -1,56 +1,45 @@
 # Site settings
-title: Big Cat #你博客的标题
-SEOTitle: Big Cat的博客 #显示在浏览器上搜索的时候显示的标题
-header-img: img/VanGogh/水面.jpg #显示在首页的背景图片
+title: Big Cat
+SEOTitle: Big Cat · 王帆的个人主页
+header-img: img/VanGogh/水面.jpg
 email: wangfan125225@gmail.com
-description: "完成比完美更重要。" #网站介绍
-keyword: "Blog, EIO, Julia, SE, Python, Matlab, Obsidian, Markdown" #关键词
-url: "http://wangfan96.github.io" # your host, for absolute URL
-baseurl: "" # for example, '/blog' if your blog hosted on 'host/blog' 不用填
-github_repo: "https://github.com/qiubaiying/wangfan96.github.io.git" # you code repository
+description: "完成比完美更重要。"
+keyword: "Blog, EIO, Julia, SE, Python, Matlab, Obsidian, Markdown"
+url: "https://wangfan96.github.io"
+baseurl: ""
+github_repo: "https://github.com/WangFan96/wangfan96.github.io"
 
-# Sidebar settings
-sidebar: true # 是否开启侧边栏.
-sidebar-about-description: "Goals determine what you going to be!" # "说点装逼的话。。。"
-sidebar-avatar: /img/bigcat.jpg # 你的个人头像 这里你可以改成我在img文件夹中的两张备用照片 img/avatar-m 或 avatar-g
+# Sidebar / Profile settings
+sidebar: true
+sidebar-about-description: "Goals determine what you going to be!"
+sidebar-avatar: /img/bigcat.jpg
 
-# SNS settings  展示你的社交账号
-RSS: false
-# weibo_username:     qiubaiying
-# zhihu_username:     qiubaiying
-# github_username:     wangfan96
-# facebook_username:  baiying.qiu.7
-# jianshu_username:   e71990ada2fd
-#twitter_username:   qiubaiying
+# SNS settings
+RSS: true
+github_username: WangFan96
+# weibo_username:
+# zhihu_username:
+# twitter_username:
 
 # Build settings
-# from 2016, 'pygments' is unsupported on GitHub Pages. Use 'rouge' for highlighting instead.
 permalink: pretty
 paginate: 10
 exclude: ["less", "node_modules", "Gruntfile.js", "package.json", "README.md"]
-anchorjs: true # if you want to customize anchor. check out line:181 of `post.html`
+anchorjs: false
 
-# Gems
-# from PR#40, to support local preview for Jekyll 3.0
-gems: [jekyll-paginate]
+# Plugins (compatible with GitHub Pages & Jekyll 4)
+plugins: [jekyll-paginate]
 
 # Markdown settings
-# replace redcarpet to kramdown,
-# although redcarpet can auto highlight code, the lack of header-id make the catalog impossible, so I switch to kramdown
-# document: http://jekyllrb.com/docs/configuration/#kramdown
 markdown: kramdown
 highlighter: rouge
 kramdown:
-  input: GFM # use Github Flavored Markdown !important
-
-# 评论系统
-# Disqus（https://disqus.com/）
-# disqus_username: wangfan96
+  input: GFM
 
 # Featured Tags
-featured-tags: true # 是否使用首页标签
-featured-condition-size: 0 # 相同标签数量大于这个数，才会出现在首页
+featured-tags: true
+featured-condition-size: 0
 
 # Progressive Web Apps
-chrome-tab-theme-color: "#000000"
+chrome-tab-theme-color: "#070d18"
 service-worker: true

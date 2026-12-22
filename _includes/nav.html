@@ -1,85 +1,103 @@
-<!-- Navigation -->
-<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
-    <div class="container-fluid">
-        <!-- Brand and toggle get grouped for better mobile display -->
-        <div class="navbar-header page-scroll">
-            <button type="button" class="navbar-toggle">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </button>
-            <a class="navbar-brand" href="{{ site.baseurl }}/">{{ site.title }}</a>
-        </div>
+<!-- Floating Glass Navigation -->
+<header class="site-nav" id="site-nav">
+  <div class="site-nav__inner">
+    <a class="site-brand" href="{{ site.baseurl }}/" aria-label="{{ site.title }} 首页">
+      <img class="site-brand__avatar" src="{{ site.sidebar-avatar | prepend: site.baseurl }}" alt="{{ site.title }}" width="32" height="32">
+      <span>{{ site.title }}</span>
+    </a>
 
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <div id="huxblog_navbar">
-            <div class="navbar-collapse">
-                <ul class="nav navbar-nav navbar-right">
-                    <li>
-                        <a href="{{ site.baseurl }}/">Home</a>
-                    </li>
-                    {% for page in site.pages %}{% if page.title %}
-                    <li>
-                        <a href="{{ page.url | prepend: site.baseurl }}">{{ page.title }}</a>
-                    </li>
-                    {% endif %}{% endfor %}
-                </ul>
-            </div>
-        </div>
-        <!-- /.navbar-collapse -->
+    <nav aria-label="主导航">
+      <ul class="site-nav__links">
+        <li>
+          <a class="site-nav__link{% if page.url == '/' or page.url == '/index.html' %} is-active{% endif %}" href="{{ site.baseurl }}/">首页</a>
+        </li>
+        <li>
+          <a class="site-nav__link{% if page.url contains '/tags' %} is-active{% endif %}" href="{{ site.baseurl }}/tags/">标签</a>
+        </li>
+        <li>
+          <a class="site-nav__link{% if page.url contains '/about' %} is-active{% endif %}" href="{{ site.baseurl }}/about/">关于</a>
+        </li>
+        <li>
+          <a class="site-nav__link" href="{{ site.baseurl }}/#gallery">梵高画廊</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="site-nav__actions">
+      <button type="button" class="nav-search-btn" id="cmd-open-btn" aria-label="站内搜索 (Command + K)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <span class="nav-search-btn__label">搜索</span>
+        <kbd>⌘K</kbd>
+      </button>
+
+      <button type="button" class="nav-icon-btn" id="theme-toggle-btn" aria-label="切换夜色与晨光主题" title="切换星夜 / 晨光主题">
+        <svg class="theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="theme-icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="nav-icon-btn nav-mobile-toggle" id="mobile-menu-open" aria-label="打开导航菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
     </div>
-    <!-- /.container -->
-</nav>
-<script>
-    // Drop Bootstarp low-performance Navbar
-    // Use customize navbar with high-quality material design animation
-    // in high-perf jank-free CSS3 implementation
-    var $body   = document.body;
-    var $toggle = document.querySelector('.navbar-toggle');
-    var $navbar = document.querySelector('#huxblog_navbar');
-    var $collapse = document.querySelector('.navbar-collapse');
+  </div>
+</header>
 
-    var __HuxNav__ = {
-        close: function(){
-            $navbar.className = " ";
-            // wait until animation end.
-            setTimeout(function(){
-                // prevent frequently toggle
-                if($navbar.className.indexOf('in') < 0) {
-                    $collapse.style.height = "0px"
-                }
-            },400)
-        },
-        open: function(){
-            $collapse.style.height = "auto"
-            $navbar.className += " in";
-        }
-    }
+<!-- Mobile Navigation Drawer -->
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer__backdrop" data-drawer-close></div>
+  <div class="mobile-drawer__panel" role="dialog" aria-label="移动端导航菜单">
+    <div class="mobile-drawer__header">
+      <span class="site-brand">
+        <img class="site-brand__avatar" src="{{ site.sidebar-avatar | prepend: site.baseurl }}" alt="{{ site.title }}" width="32" height="32">
+        <span>{{ site.title }}</span>
+      </span>
+      <button type="button" class="nav-icon-btn" id="mobile-menu-close" data-drawer-close aria-label="关闭菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <nav class="mobile-drawer__nav">
+      <a href="{{ site.baseurl }}/" data-drawer-close>首页 · Home</a>
+      <a href="{{ site.baseurl }}/tags/" data-drawer-close>标签归档 · Tags</a>
+      <a href="{{ site.baseurl }}/about/" data-drawer-close>关于我 · About</a>
+      <a href="{{ site.baseurl }}/#gallery" data-drawer-close>梵高画廊 · Gallery</a>
+      {% if site.github_username %}
+      <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      {% endif %}
+    </nav>
+  </div>
+</div>
 
-    // Bind Event
-    $toggle.addEventListener('click', function(e){
-        if ($navbar.className.indexOf('in') > 0) {
-            __HuxNav__.close()
-        }else{
-            __HuxNav__.open()
-        }
-    })
-
-    /**
-     * Since Fastclick is used to delegate 'touchstart' globally
-     * to hack 300ms delay in iOS by performing a fake 'click',
-     * Using 'e.stopPropagation' to stop 'touchstart' event from 
-     * $toggle/$collapse will break global delegation.
-     * 
-     * Instead, we use a 'e.target' filter to prevent handler
-     * added to document close HuxNav.  
-     *
-     * Also, we use 'click' instead of 'touchstart' as compromise
-     */
-    document.addEventListener('click', function(e){
-        if(e.target == $toggle) return;
-        if(e.target.className == 'icon-bar') return;
-        __HuxNav__.close();
-    })
-</script>
+<!-- Command Palette Search Modal (⌘K) -->
+<div class="atelier-modal" id="cmd-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="站内搜索">
+  <div class="atelier-modal__backdrop" data-cmd-close></div>
+  <div class="cmd-card">
+    <div class="cmd-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input type="text" id="cmd-input" class="cmd-input" placeholder="搜索文章、标签、主题或页面..." autocomplete="off" spellcheck="false">
+      <button type="button" class="cmd-esc" data-cmd-close>ESC</button>
+    </div>
+    <div class="cmd-results" id="cmd-results"></div>
+    <div class="cmd-footer">
+      <span>↑↓ 选择 · Enter 打开</span>
+      <span>Big Cat Search</span>
+    </div>
+  </div>
+</div>

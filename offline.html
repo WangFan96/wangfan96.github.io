@@ -1,25 +1,20 @@
 ---
 layout: default
-description: "网络似乎出现了问题 😥"
+title: "Offline"
+description: "网络似乎暂时断开了，请稍后重试"
 header-img: "img/404-bg.jpg"
 permalink: /offline.html
 ---
 
-
-<!-- Page Header -->
-<header class="intro-header" style="background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}')">
-	<div class="container">
-		<div class="row">
-			<div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-				<div class="site-heading" id="tag-heading">
-					<h1>Offline</h1>
-					<span class="subheading">{{ page.description }}</span>
-				</div>
-			</div>
-		</div>
-	</div>
-</header>
-
-<script>
-	document.body.classList.add('page-fullscreen');
-</script>
+<section class="page-hero page-hero--full">
+  <div class="page-hero__bg" style="background-image: url('{{ site.baseurl }}/{{ page.header-img }}')"></div>
+  <div class="page-hero__scrim"></div>
+  <div class="atelier-container page-hero__content">
+    <p class="hero-eyebrow" style="justify-content: center;">Network Offline</p>
+    <h1 class="page-hero__title">Offline</h1>
+    <p class="page-hero__sub">{{ page.description }}</p>
+    <div class="hero-actions" style="justify-content: center;">
+      <a class="btn-atelier btn-atelier--primary" href="{{ site.baseurl }}/">重新加载首页</a>
+    </div>
+  </div>
+</section>
