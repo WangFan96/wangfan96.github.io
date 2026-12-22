@@ -8,7 +8,10 @@ header-img: "img/VanGogh/吃饭.jpg"
 
 <div class="about-grid">
   <aside class="about-sidebar-card" data-reveal>
-    <img class="about-sidebar-card__avatar" src="{{ site.sidebar-avatar | prepend: site.baseurl }}" alt="Big Cat 头像" width="266" height="266">
+    <picture>
+      <source srcset="{{ site.baseurl }}/img/bigcat.webp" type="image/webp">
+      <img class="about-sidebar-card__avatar" src="{{ site.sidebar-avatar | prepend: site.baseurl }}" alt="Big Cat 头像" width="266" height="266">
+    </picture>
     <h2 class="about-sidebar-card__name">王帆 · Big Cat</h2>
     <p class="about-sidebar-card__role">{{ site.description }}</p>
 

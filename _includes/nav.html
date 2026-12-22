@@ -2,7 +2,10 @@
 <header class="site-nav" id="site-nav">
   <div class="site-nav__inner">
     <a class="site-brand" href="{{ site.baseurl }}/" aria-label="{{ site.title }} 首页">
-      <img class="site-brand__avatar" src="{{ site.sidebar-avatar | prepend: site.baseurl }}" alt="{{ site.title }}" width="32" height="32">
+      <picture>
+        <source srcset="{{ site.baseurl }}/img/bigcat.webp" type="image/webp">
+        <img class="site-brand__avatar" src="{{ site.sidebar-avatar | prepend: site.baseurl }}" alt="{{ site.title }}" width="32" height="32">
+      </picture>
       <span>{{ site.title }}</span>
     </a>
 
@@ -33,7 +36,7 @@
         <kbd>⌘K</kbd>
       </button>
 
-      <button type="button" class="nav-icon-btn" id="theme-toggle-btn" aria-label="切换夜色与晨光主题" title="切换星夜 / 晨光主题">
+      <button type="button" class="nav-icon-btn" id="theme-toggle-btn" aria-label="切换夜色与晨光主题" title="切换星夜 / 晨光主题 (T)">
         <svg class="theme-icon--moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -60,7 +63,10 @@
   <div class="mobile-drawer__panel" role="dialog" aria-label="移动端导航菜单">
     <div class="mobile-drawer__header">
       <span class="site-brand">
-        <img class="site-brand__avatar" src="{{ site.sidebar-avatar | prepend: site.baseurl }}" alt="{{ site.title }}" width="32" height="32">
+        <picture>
+          <source srcset="{{ site.baseurl }}/img/bigcat.webp" type="image/webp">
+          <img class="site-brand__avatar" src="{{ site.sidebar-avatar | prepend: site.baseurl }}" alt="{{ site.title }}" width="32" height="32">
+        </picture>
         <span>{{ site.title }}</span>
       </span>
       <button type="button" class="nav-icon-btn" id="mobile-menu-close" data-drawer-close aria-label="关闭菜单">
@@ -70,15 +76,45 @@
         </svg>
       </button>
     </div>
-    <nav class="mobile-drawer__nav">
-      <a href="{{ site.baseurl }}/" data-drawer-close>首页 · Home</a>
-      <a href="{{ site.baseurl }}/tags/" data-drawer-close>标签归档 · Tags</a>
-      <a href="{{ site.baseurl }}/about/" data-drawer-close>关于我 · About</a>
-      <a href="{{ site.baseurl }}/#gallery" data-drawer-close>梵高画廊 · Gallery</a>
+
+    <nav class="mobile-drawer__nav" aria-label="移动端主导航">
+      <a class="{% if page.url == '/' or page.url == '/index.html' %}is-active{% endif %}" href="{{ site.baseurl }}/" data-drawer-close>
+        <span>首页 · Home</span>
+      </a>
+      <a class="{% if page.url contains '/tags' %}is-active{% endif %}" href="{{ site.baseurl }}/tags/" data-drawer-close>
+        <span>标签归档 · Tags</span>
+      </a>
+      <a class="{% if page.url contains '/about' %}is-active{% endif %}" href="{{ site.baseurl }}/about/" data-drawer-close>
+        <span>关于我 · About</span>
+      </a>
+      <a href="{{ site.baseurl }}/#gallery" data-drawer-close>
+        <span>梵高画廊 · Gallery</span>
+      </a>
       {% if site.github_username %}
-      <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span>
+        <span aria-hidden="true">↗</span>
+      </a>
       {% endif %}
     </nav>
+
+    <div class="mobile-drawer__footer">
+      <button type="button" class="drawer-action-btn" id="drawer-theme-btn">
+        <span>切换 星夜 / 晨光 主题</span>
+      </button>
+      <button type="button" class="drawer-action-btn" id="drawer-search-btn">
+        <span>全站搜索笔记</span>
+      </button>
+      <div class="mobile-drawer__sublinks">
+        {% if site.email %}
+        <a href="mailto:{{ site.email }}">Email</a>
+        {% endif %}
+        <a href="{{ site.baseurl }}/feed.xml">RSS</a>
+        {% if site.github_username %}
+        <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">@{{ site.github_username }}</a>
+        {% endif %}
+      </div>
+    </div>
   </div>
 </div>
 

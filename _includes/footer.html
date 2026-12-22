@@ -28,6 +28,30 @@
   </div>
 </footer>
 
+<!-- Floating Utility Dock (Mobile TOC trigger + Circular Scroll Back-to-Top) -->
+<div class="floating-dock" id="floating-dock" aria-label="快捷操作">
+  <button type="button" class="dock-btn mobile-toc-btn" id="mobile-toc-btn" aria-label="打开文章目录" title="文章目录">
+    <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="8" y1="6" x2="21" y2="6"></line>
+      <line x1="8" y1="12" x2="21" y2="12"></line>
+      <line x1="8" y1="18" x2="21" y2="18"></line>
+      <circle cx="4" cy="6" r="1" fill="currentColor"></circle>
+      <circle cx="4" cy="12" r="1" fill="currentColor"></circle>
+      <circle cx="4" cy="18" r="1" fill="currentColor"></circle>
+    </svg>
+  </button>
+
+  <button type="button" class="dock-btn back-to-top-btn" id="back-to-top-btn" aria-label="返回顶部" title="返回顶部">
+    <svg class="dock-progress-ring" viewBox="0 0 46 46" aria-hidden="true">
+      <circle id="dock-ring-circle" cx="23" cy="23" r="21"></circle>
+    </svg>
+    <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"></path>
+      <path d="m5 12 7-7 7 7"></path>
+    </svg>
+  </button>
+</div>
+
 <!-- Toast Feedback -->
 <div class="atelier-toast" id="atelier-toast" role="status" aria-live="polite"></div>
 
@@ -35,7 +59,7 @@
 <script>
   window.ATELIER_BASEURL = "{{ site.baseurl }}";
 </script>
-<script defer src="{{ '/js/atelier.js' | prepend: site.baseurl }}?v=202612"></script>
+<script defer src="{{ '/js/atelier.js' | prepend: site.baseurl }}?v=202612b"></script>
 
 {% if site.service-worker %}
 <script>

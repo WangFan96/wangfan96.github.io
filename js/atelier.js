@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Big Cat — Nocturne Atelier Interactive Engine
-   Vanilla JS · Zero Dependencies · 60fps Canvas + Gallery + ⌘K Search + TOC
+   Big Cat — Nocturne Atelier Interactive Engine (v2)
+   Vanilla JS · Zero Dependencies · Adaptive Canvas + WebP Gallery +
+   Touch Swipe Lightbox + Mobile TOC Sheet + Circular Back-to-Top + ⌘K Search
    ========================================================================== */
 
 (function () {
@@ -11,24 +12,36 @@
   var finePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
 
   /* ------------------------------------------------------------------------
-     Curated Van Gogh Collection (verified files inside img/VanGogh/)
+     Curated Van Gogh Collection (verified files inside img/VanGogh & -webp)
      ------------------------------------------------------------------------ */
   var PAINTINGS = [
-    { file: '水面.jpg', title: '《水面》', subtitle: '夜色倒影 · Rhône Nocturne' },
-    { file: '星空.jpg', title: '《星空》', subtitle: '旋涡星夜 · Starry Night' },
-    { file: '葵花.jpg', title: '《葵花》', subtitle: '炽烈金黄 · Sunflowers' },
-    { file: '麦田.jpg', title: '《麦田》', subtitle: '普罗旺斯 · Golden Wheatfield' },
-    { file: '大桥.jpg', title: '《大桥》', subtitle: '河岸晴日 · Bridge over River' },
-    { file: '村庄.jpg', title: '《村庄》', subtitle: '田园暮色 · Evening Village' },
-    { file: '卧室.jpg', title: '《卧室》', subtitle: '阿尔勒小屋 · Bedroom in Arles' },
-    { file: '帆船.jpg', title: '《帆船》', subtitle: '地中海畔 · Boats on the Shore' },
-    { file: '风车.jpg', title: '《风车》', subtitle: '蒙马特高地 · Montmartre Mill' },
-    { file: '丰收.jpg', title: '《丰收》', subtitle: '金色原野 · The Harvest' },
-    { file: '吃饭.jpg', title: '《吃饭》', subtitle: '灯下静谧 · Warmth at Table' },
-    { file: '花朵.jpg', title: '《花朵》', subtitle: '盛放枝头 · Blossoming Branches' }
+    { file: '水面.jpg', plate: 'PLATE I', title: '《水面》', subtitle: '夜色倒影 · Rhône Nocturne' },
+    { file: '星空.jpg', plate: 'PLATE II', title: '《星空》', subtitle: '旋涡星夜 · Starry Night' },
+    { file: '葵花.jpg', plate: 'PLATE III', title: '《葵花》', subtitle: '炽烈金黄 · Sunflowers' },
+    { file: '麦田.jpg', plate: 'PLATE IV', title: '《麦田》', subtitle: '普罗旺斯 · Golden Wheatfield' },
+    { file: '大桥.jpg', plate: 'PLATE V', title: '《大桥》', subtitle: '河岸晴日 · Bridge over River' },
+    { file: '村庄.jpg', plate: 'PLATE VI', title: '《村庄》', subtitle: '田园暮色 · Evening Village' },
+    { file: '卧室.jpg', plate: 'PLATE VII', title: '《卧室》', subtitle: '阿尔勒小屋 · Bedroom in Arles' },
+    { file: '帆船.jpg', plate: 'PLATE VIII', title: '《帆船》', subtitle: '地中海畔 · Boats on the Shore' },
+    { file: '风车.jpg', plate: 'PLATE IX', title: '《风车》', subtitle: '蒙马特高地 · Montmartre Mill' },
+    { file: '丰收.jpg', plate: 'PLATE X', title: '《丰收》', subtitle: '金色原野 · The Harvest' },
+    { file: '吃饭.jpg', plate: 'PLATE XI', title: '《吃饭》', subtitle: '灯下静谧 · Warmth at Table' },
+    { file: '花朵.jpg', plate: 'PLATE XII', title: '《花朵》', subtitle: '盛放枝头 · Blossoming Branches' }
   ];
 
-  function paintingUrl(file) {
+  function fileStem(file) {
+    return file.replace(/\.[^.]+$/, '');
+  }
+
+  function paintingFullUrl(file) {
+    return encodeURI(BASE + '/img/VanGogh-webp/' + fileStem(file) + '.webp');
+  }
+
+  function paintingThumbUrl(file) {
+    return encodeURI(BASE + '/img/VanGogh-webp/thumb/' + fileStem(file) + '.webp');
+  }
+
+  function paintingOrigUrl(file) {
     return encodeURI(BASE + '/img/VanGogh/' + file);
   }
 
@@ -68,11 +81,27 @@
   function initThemeToggle() {
     var btn = document.getElementById('theme-toggle-btn');
     if (btn) btn.addEventListener('click', toggleTheme);
+
+    var drawerBtn = document.getElementById('drawer-theme-btn');
+    if (drawerBtn) drawerBtn.addEventListener('click', toggleTheme);
+
+    // Desktop shortcut: press 'T' when not inside an input or modal
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key.toLowerCase() !== 't') return;
+      var tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      var openModal = document.querySelector('.atelier-modal.is-open');
+      if (openModal) return;
+      toggleTheme();
+    });
   }
 
   /* ------------------------------------------------------------------------
      Floating Navbar Scroll Transition & Mobile Drawer
      ------------------------------------------------------------------------ */
+  var openCmdPaletteRef = null;
+
   function initNavigation() {
     var nav = document.getElementById('site-nav');
     if (nav) {
@@ -104,6 +133,16 @@
       });
     });
 
+    var drawerSearch = document.getElementById('drawer-search-btn');
+    if (drawerSearch) {
+      drawerSearch.addEventListener('click', function () {
+        setDrawer(false);
+        setTimeout(function () {
+          if (typeof openCmdPaletteRef === 'function') openCmdPaletteRef();
+        }, 120);
+      });
+    }
+
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
         setDrawer(false);
@@ -112,7 +151,42 @@
   }
 
   /* ------------------------------------------------------------------------
-     Interactive Van Gogh Starlight & Rhône Shimmer Canvas
+     Floating Utility Dock (Circular Scroll-Progress Back-to-Top)
+     ------------------------------------------------------------------------ */
+  function initFloatingDock() {
+    var dock = document.getElementById('floating-dock');
+    var topBtn = document.getElementById('back-to-top-btn');
+    var ring = document.getElementById('dock-ring-circle');
+    if (!dock || !topBtn) return;
+
+    var circumference = 2 * Math.PI * 21; // ~131.95
+    if (ring) {
+      ring.style.strokeDasharray = circumference.toFixed(1);
+      ring.style.strokeDashoffset = circumference.toFixed(1);
+    }
+
+    var updateDock = function () {
+      var scrollTop = window.scrollY;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+
+      dock.classList.toggle('is-visible', scrollTop > 260);
+      if (ring) {
+        ring.style.strokeDashoffset = (circumference * (1 - ratio)).toFixed(1);
+      }
+    };
+
+    window.addEventListener('scroll', updateDock, { passive: true });
+    window.addEventListener('resize', updateDock, { passive: true });
+    updateDock();
+
+    topBtn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Interactive Van Gogh Starlight & Rhône Shimmer Canvas (Mobile-Adaptive)
      ------------------------------------------------------------------------ */
   function initStarlightCanvas() {
     var canvas = document.getElementById('starlight-canvas');
@@ -148,7 +222,9 @@
       canvas.style.height = height + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      var count = Math.min(72, Math.max(30, Math.floor((width * height) / 17000)));
+      // Adaptive density: lighter on mobile phones for silky 60fps & cool battery
+      var maxCount = width < 640 ? 26 : 68;
+      var count = Math.min(maxCount, Math.max(20, Math.floor((width * height) / 18500)));
       particles = [];
       for (var i = 0; i < count; i++) {
         var isWaterReflection = i % 3 === 0;
@@ -156,13 +232,13 @@
         particles.push({
           x: Math.random() * width,
           y: isWaterReflection ? height * (0.48 + Math.random() * 0.48) : Math.random() * height * 0.72,
-          vx: (Math.random() - 0.5) * 0.24,
-          vy: isWaterReflection ? (Math.random() - 0.5) * 0.08 : -0.06 - Math.random() * 0.16,
-          size: isWaterReflection ? 1.4 + Math.random() * 1.8 : 1.1 + Math.random() * 2.1,
-          streak: isWaterReflection ? 9 + Math.random() * 20 : 0,
-          alpha: 0.22 + Math.random() * 0.52,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: isWaterReflection ? (Math.random() - 0.5) * 0.08 : -0.05 - Math.random() * 0.14,
+          size: isWaterReflection ? 1.3 + Math.random() * 1.7 : 1.1 + Math.random() * 2.0,
+          streak: isWaterReflection ? 8 + Math.random() * 18 : 0,
+          alpha: 0.22 + Math.random() * 0.5,
           phase: Math.random() * Math.PI * 2,
-          speed: 0.008 + Math.random() * 0.014,
+          speed: 0.008 + Math.random() * 0.013,
           col: col,
           isWater: isWaterReflection
         });
@@ -177,24 +253,21 @@
         var p = particles[i];
         p.phase += p.speed;
 
-        // Organic oil-paint drift
-        p.x += p.vx + Math.sin(p.phase) * (p.isWater ? 0.18 : 0.08);
+        p.x += p.vx + Math.sin(p.phase) * (p.isWater ? 0.16 : 0.08);
         p.y += p.vy + Math.cos(p.phase * 0.7) * 0.05;
 
-        // Gentle cursor interaction
         if (mouse.active) {
           var dx = p.x - mouse.x;
           var dy = p.y - mouse.y;
           var distSq = dx * dx + dy * dy;
           if (distSq < 18000 && distSq > 1) {
             var dist = Math.sqrt(distSq);
-            var force = (1 - dist / 135) * 0.42;
+            var force = (1 - dist / 135) * 0.4;
             p.x += (dx / dist) * force;
             p.y += (dy / dist) * force;
           }
         }
 
-        // Wrap smoothly around hero edges
         if (p.x < -30) p.x = width + 30;
         if (p.x > width + 30) p.x = -30;
         if (p.y < -20) p.y = height + 10;
@@ -205,7 +278,6 @@
         var c = p.col;
 
         if (p.isWater) {
-          // Soft horizontal Rhône water-shimmer brushstroke
           var grad = ctx.createLinearGradient(p.x - p.streak, p.y, p.x + p.streak, p.y);
           grad.addColorStop(0, 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',0)');
           grad.addColorStop(0.5, 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + (a * 0.65).toFixed(3) + ')');
@@ -218,7 +290,6 @@
           ctx.lineTo(p.x + p.streak, p.y);
           ctx.stroke();
         } else {
-          // Starlight halo mote
           var glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 4.2);
           glow.addColorStop(0, 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + a.toFixed(3) + ')');
           glow.addColorStop(0.45, 'rgba(' + c.r + ',' + c.g + ',' + c.b + ',' + (a * 0.28).toFixed(3) + ')');
@@ -230,7 +301,6 @@
         }
       }
 
-      // Click starlight ripples
       for (var r = ripples.length - 1; r >= 0; r--) {
         var rp = ripples[r];
         rp.radius += 2.1;
@@ -249,16 +319,18 @@
       rafId = requestAnimationFrame(draw);
     }
 
-    hero.addEventListener('mousemove', function (e) {
-      var rect = hero.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-      mouse.active = true;
-    }, { passive: true });
+    if (finePointer) {
+      hero.addEventListener('mousemove', function (e) {
+        var rect = hero.getBoundingClientRect();
+        mouse.x = e.clientX - rect.left;
+        mouse.y = e.clientY - rect.top;
+        mouse.active = true;
+      }, { passive: true });
 
-    hero.addEventListener('mouseleave', function () {
-      mouse.active = false;
-    });
+      hero.addEventListener('mouseleave', function () {
+        mouse.active = false;
+      });
+    }
 
     hero.addEventListener('click', function (e) {
       if (e.target.closest('a, button, .hero-portrait-card, .painting-switcher')) return;
@@ -290,10 +362,22 @@
   }
 
   /* ------------------------------------------------------------------------
-     Van Gogh Hero Painting Switcher & Curated Gallery Strip + Lightbox
+     Van Gogh Hero Painting Switcher & Curated Gallery Strip + Swipe Lightbox
      ------------------------------------------------------------------------ */
   var currentPaintingIdx = 0;
   var activeLayer = 'a';
+
+  function swapHeroLayer(src) {
+    var layerA = document.getElementById('hero-painting-a');
+    var layerB = document.getElementById('hero-painting-b');
+    if (!layerA || !layerB) return;
+    var nextLayer = activeLayer === 'a' ? layerB : layerA;
+    var prevLayer = activeLayer === 'a' ? layerA : layerB;
+    nextLayer.style.backgroundImage = "url('" + src + "')";
+    nextLayer.classList.add('is-visible');
+    prevLayer.classList.remove('is-visible');
+    activeLayer = activeLayer === 'a' ? 'b' : 'a';
+  }
 
   function applyHeroPainting(index, announce) {
     var layerA = document.getElementById('hero-painting-a');
@@ -303,7 +387,8 @@
 
     var normalized = ((index % PAINTINGS.length) + PAINTINGS.length) % PAINTINGS.length;
     var item = PAINTINGS[normalized];
-    var src = paintingUrl(item.file);
+    var webpSrc = paintingFullUrl(item.file);
+    var fallbackSrc = paintingOrigUrl(item.file);
 
     currentPaintingIdx = normalized;
     try {
@@ -314,22 +399,18 @@
       titleEl.textContent = item.title + ' · 梵高馆藏';
     }
 
-    // Update active state in gallery strip
     document.querySelectorAll('.gallery-frame').forEach(function (card, idx) {
       card.classList.toggle('is-current-hero', idx === normalized);
     });
 
-    // Preload before crossfade for silky transition
     var img = new Image();
-    img.onload = function () {
-      var nextLayer = activeLayer === 'a' ? layerB : layerA;
-      var prevLayer = activeLayer === 'a' ? layerA : layerB;
-      nextLayer.style.backgroundImage = "url('" + src + "')";
-      nextLayer.classList.add('is-visible');
-      prevLayer.classList.remove('is-visible');
-      activeLayer = activeLayer === 'a' ? 'b' : 'a';
+    img.onload = function () { swapHeroLayer(webpSrc); };
+    img.onerror = function () {
+      var fb = new Image();
+      fb.onload = function () { swapHeroLayer(fallbackSrc); };
+      fb.src = fallbackSrc;
     };
-    img.src = src;
+    img.src = webpSrc;
 
     if (announce) {
       showToast('已切换首页背景为梵高 ' + item.title);
@@ -348,7 +429,6 @@
     var layerA = document.getElementById('hero-painting-a');
     var track = document.getElementById('gallery-track');
 
-    // Restore saved painting if available
     if (layerA) {
       try {
         var savedFile = localStorage.getItem('atelier-hero-painting');
@@ -371,7 +451,6 @@
 
     if (!track) return;
 
-    // Populate curated gallery strip
     var frag = document.createDocumentFragment();
     PAINTINGS.forEach(function (item, idx) {
       var card = document.createElement('article');
@@ -380,10 +459,16 @@
       card.setAttribute('role', 'button');
       card.setAttribute('aria-label', '赏析梵高画作 ' + item.title);
 
-      var url = paintingUrl(item.file);
+      var thumbSrc = paintingThumbUrl(item.file);
+      var origSrc = paintingOrigUrl(item.file);
+
       card.innerHTML =
         '<div class="gallery-frame__img-wrap">' +
-          '<img class="gallery-frame__img" src="' + url + '" alt="梵高 ' + item.title + '" loading="lazy">' +
+          '<picture>' +
+            '<source srcset="' + thumbSrc + '" type="image/webp">' +
+            '<img class="gallery-frame__img" src="' + origSrc + '" alt="梵高 ' + item.title + '" loading="lazy" decoding="async">' +
+          '</picture>' +
+          '<span class="gallery-frame__plate">' + item.plate + '</span>' +
           '<span class="gallery-frame__active-tag">当前背景</span>' +
         '</div>' +
         '<div class="gallery-frame__info">' +
@@ -416,28 +501,42 @@
     });
     track.appendChild(frag);
 
-    // Horizontal scroll controls
     var scrollPrev = document.getElementById('gallery-scroll-prev');
     var scrollNext = document.getElementById('gallery-scroll-next');
-    if (scrollPrev) scrollPrev.addEventListener('click', function () { track.scrollBy({ left: -320, behavior: 'smooth' }); });
-    if (scrollNext) scrollNext.addEventListener('click', function () { track.scrollBy({ left: 320, behavior: 'smooth' }); });
+    if (scrollPrev) scrollPrev.addEventListener('click', function () { track.scrollBy({ left: -300, behavior: 'smooth' }); });
+    if (scrollNext) scrollNext.addEventListener('click', function () { track.scrollBy({ left: 300, behavior: 'smooth' }); });
 
-    // Lightbox modal
+    // Swipeable Lightbox Modal
     var lightbox = document.getElementById('lightbox-modal');
+    var lightboxMedia = document.getElementById('lightbox-media');
     var lightboxImg = document.getElementById('lightbox-img');
     var lightboxTitle = document.getElementById('lightbox-title');
     var lightboxSub = document.getElementById('lightbox-sub');
+    var lightboxCounter = document.getElementById('lightbox-counter');
+    var lightboxPrev = document.getElementById('lightbox-prev');
+    var lightboxNext = document.getElementById('lightbox-next');
     var lightboxSetHero = document.getElementById('lightbox-set-hero');
     var lightboxIdx = 0;
+
+    function pad2(n) {
+      return n < 10 ? '0' + n : String(n);
+    }
 
     function openLightbox(idx) {
       if (!lightbox) return;
       lightboxIdx = ((idx % PAINTINGS.length) + PAINTINGS.length) % PAINTINGS.length;
       var item = PAINTINGS[lightboxIdx];
-      lightboxImg.src = paintingUrl(item.file);
+      lightboxImg.onerror = function () {
+        lightboxImg.onerror = null;
+        lightboxImg.src = paintingOrigUrl(item.file);
+      };
+      lightboxImg.src = paintingFullUrl(item.file);
       lightboxImg.alt = '梵高 ' + item.title;
       lightboxTitle.textContent = item.title;
-      lightboxSub.textContent = item.subtitle + ' · img/VanGogh/' + item.file;
+      lightboxSub.textContent = item.plate + ' · ' + item.subtitle;
+      if (lightboxCounter) {
+        lightboxCounter.textContent = pad2(lightboxIdx + 1) + ' / ' + pad2(PAINTINGS.length);
+      }
       lightbox.classList.add('is-open');
       lightbox.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -455,12 +554,37 @@
         el.addEventListener('click', closeLightbox);
       });
 
+      if (lightboxPrev) lightboxPrev.addEventListener('click', function () { openLightbox(lightboxIdx - 1); });
+      if (lightboxNext) lightboxNext.addEventListener('click', function () { openLightbox(lightboxIdx + 1); });
+
       if (lightboxSetHero) {
         lightboxSetHero.addEventListener('click', function () {
           applyHeroPainting(lightboxIdx, true);
           closeLightbox();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         });
+      }
+
+      // Touch swipe left / right inside Lightbox
+      if (lightboxMedia) {
+        var touchStartX = 0;
+        var touchStartY = 0;
+        lightboxMedia.addEventListener('touchstart', function (e) {
+          if (e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+
+        lightboxMedia.addEventListener('touchend', function (e) {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          var dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            if (dx < 0) openLightbox(lightboxIdx + 1);
+            else openLightbox(lightboxIdx - 1);
+          }
+        }, { passive: true });
       }
 
       document.addEventListener('keydown', function (e) {
@@ -473,7 +597,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     3D Perspective Tilt (Hero Portrait) & Cursor Sheen (Cards)
+     3D Perspective Tilt, Cursor Sheen & Subtle Magnetic CTA (Desktop Only)
      ------------------------------------------------------------------------ */
   function initPointerDepth() {
     if (!finePointer || reducedMotion) return;
@@ -484,8 +608,8 @@
         var rect = portrait.getBoundingClientRect();
         var px = (e.clientX - rect.left) / rect.width;
         var py = (e.clientY - rect.top) / rect.height;
-        var rx = (0.5 - py) * 9;
-        var ry = (px - 0.5) * 11;
+        var rx = (0.5 - py) * 8;
+        var ry = (px - 0.5) * 10;
         portrait.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
         portrait.style.setProperty('--my', (py * 100).toFixed(1) + '%');
         portrait.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateY(-3px)';
@@ -502,6 +626,19 @@
         card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
         card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
       }, { passive: true });
+    });
+
+    // Subtle tactile magnetic pull on Hero CTA buttons
+    document.querySelectorAll('[data-magnetic]').forEach(function (el) {
+      el.addEventListener('mousemove', function (e) {
+        var rect = el.getBoundingClientRect();
+        var x = ((e.clientX - rect.left) / rect.width - 0.5) * 7;
+        var y = ((e.clientY - rect.top) / rect.height - 0.5) * 5;
+        el.style.transform = 'translate3d(' + x.toFixed(1) + 'px, ' + (y - 2).toFixed(1) + 'px, 0)';
+      });
+      el.addEventListener('mouseleave', function () {
+        el.style.transform = '';
+      });
     });
   }
 
@@ -554,7 +691,7 @@
       { type: 'page', title: '首页 · Big Cat', sub: '返回主画廊与精选文章', url: BASE + '/' },
       { type: 'page', title: '标签归档 · Tags', sub: '按技术主题浏览全部文章', url: BASE + '/tags/' },
       { type: 'page', title: '关于我 · About', sub: '王帆的个人简介与工具栈', url: BASE + '/about/' },
-      { type: 'action', title: '切换星夜 / 晨光主题', sub: '即时切换深色与浅色外观', action: toggleTheme },
+      { type: 'action', title: '切换星夜 / 晨光主题', sub: '即时切换深色与浅色外观（快捷键 T）', action: toggleTheme },
       { type: 'action', title: '随机切换首页梵高画作', sub: '从馆藏 12 幅精选画作中随机抽取', action: function () {
           if (document.getElementById('hero-painting-a')) {
             shuffleHeroPainting();
@@ -682,6 +819,8 @@
       });
     }
 
+    openCmdPaletteRef = openCmd;
+
     function closeCmd() {
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
@@ -743,7 +882,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Article Reading Tools: Progress Bar, Sticky TOC, Code Copy, KaTeX
+     Article Reading Tools: Progress Bar, Desktop & Mobile TOC, Code Copy, KaTeX
      ------------------------------------------------------------------------ */
   function initArticleTools() {
     var progress = document.getElementById('reading-progress');
@@ -761,6 +900,37 @@
     }
 
     if (!prose) return;
+
+    // 0. Render Obsidian ==highlight== syntax cleanly outside code blocks
+    if (document.createTreeWalker) {
+      var walker = document.createTreeWalker(prose, NodeFilter.SHOW_TEXT, null);
+      var textNodes = [];
+      var currentNode;
+      while ((currentNode = walker.nextNode())) {
+        if (currentNode.nodeValue && currentNode.nodeValue.indexOf('==') !== -1) {
+          var parentEl = currentNode.parentElement;
+          if (parentEl && !parentEl.closest('pre, code, script, style, mark')) {
+            textNodes.push(currentNode);
+          }
+        }
+      }
+      textNodes.forEach(function (node) {
+        var parts = node.nodeValue.split(/(==[^=\n]+==)/g);
+        if (parts.length <= 1) return;
+        var frag = document.createDocumentFragment();
+        parts.forEach(function (part) {
+          if (part.length > 4 && part.slice(0, 2) === '==' && part.slice(-2) === '==') {
+            var mark = document.createElement('mark');
+            mark.className = 'atelier-mark';
+            mark.textContent = part.slice(2, -2);
+            frag.appendChild(mark);
+          } else if (part) {
+            frag.appendChild(document.createTextNode(part));
+          }
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+    }
 
     // 1. Code block toolbar + one-click Copy
     prose.querySelectorAll('pre').forEach(function (pre) {
@@ -804,40 +974,92 @@
       wrap.appendChild(pre);
     });
 
-    // 2. Sticky Table of Contents + Scrollspy
+    // 2. Desktop Sticky TOC + Mobile Bottom-Sheet TOC + Shared Scrollspy
     var tocList = document.getElementById('toc-list');
+    var mobileTocList = document.getElementById('mobile-toc-list');
     var tocAside = document.getElementById('post-toc');
-    if (tocList) {
+    var mobileTocBtn = document.getElementById('mobile-toc-btn');
+    var tocSheet = document.getElementById('toc-sheet');
+
+    if (tocList || mobileTocList) {
       var headings = prose.querySelectorAll('h1, h2, h3, h4');
       if (headings.length === 0) {
         if (tocAside) tocAside.style.display = 'none';
       } else {
         var links = [];
+
+        function setTocSheet(open) {
+          if (!tocSheet) return;
+          tocSheet.classList.toggle('is-open', open);
+          tocSheet.setAttribute('aria-hidden', String(!open));
+          document.body.style.overflow = open ? 'hidden' : '';
+        }
+
         headings.forEach(function (h, i) {
           if (!h.id) h.id = 'section-' + (i + 1);
-          var li = document.createElement('li');
-          li.className = 'toc-level-' + h.tagName.toLowerCase();
-          var a = document.createElement('a');
-          a.href = '#' + h.id;
-          a.textContent = h.textContent.trim();
-          li.appendChild(a);
-          tocList.appendChild(li);
-          links.push({ id: h.id, el: a, heading: h });
+          var levelClass = 'toc-level-' + h.tagName.toLowerCase();
+          var text = h.textContent.trim();
+
+          var entry = { id: h.id, heading: h, els: [] };
+
+          if (tocList) {
+            var li = document.createElement('li');
+            li.className = levelClass;
+            var a = document.createElement('a');
+            a.href = '#' + h.id;
+            a.textContent = text;
+            li.appendChild(a);
+            tocList.appendChild(li);
+            entry.els.push(a);
+          }
+
+          if (mobileTocList) {
+            var mli = document.createElement('li');
+            mli.className = levelClass;
+            var ma = document.createElement('a');
+            ma.href = '#' + h.id;
+            ma.textContent = text;
+            ma.addEventListener('click', function () {
+              setTocSheet(false);
+            });
+            mli.appendChild(ma);
+            mobileTocList.appendChild(mli);
+            entry.els.push(ma);
+          }
+
+          links.push(entry);
         });
+
+        if (mobileTocBtn && tocSheet) {
+          mobileTocBtn.classList.add('is-available');
+          mobileTocBtn.addEventListener('click', function () { setTocSheet(true); });
+          tocSheet.querySelectorAll('[data-toc-close]').forEach(function (el) {
+            el.addEventListener('click', function () { setTocSheet(false); });
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && tocSheet.classList.contains('is-open')) {
+              setTocSheet(false);
+            }
+          });
+        }
 
         if ('IntersectionObserver' in window) {
           var spy = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
               if (entry.isIntersecting) {
                 links.forEach(function (item) {
-                  item.el.classList.toggle('is-active', item.id === entry.target.id);
+                  var active = item.id === entry.target.id;
+                  item.els.forEach(function (el) { el.classList.toggle('is-active', active); });
                 });
               }
             });
           }, { rootMargin: '-90px 0px -70% 0px', threshold: 0 });
           links.forEach(function (item) { spy.observe(item.heading); });
         }
-        if (links[0]) links[0].el.classList.add('is-active');
+
+        if (links[0]) {
+          links[0].els.forEach(function (el) { el.classList.add('is-active'); });
+        }
       }
     }
 
@@ -858,11 +1080,22 @@
   }
 
   /* ------------------------------------------------------------------------
-     Scroll Reveal Choreography
+     Bulletproof Scroll Reveal Choreography (handles anchor jumps & fast scroll)
      ------------------------------------------------------------------------ */
   function initScrollReveal() {
-    var nodes = document.querySelectorAll('[data-reveal]');
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
     if (!nodes.length) return;
+
+    function revealVisibleOrPassed() {
+      var thresholdY = window.innerHeight * 1.06;
+      for (var i = nodes.length - 1; i >= 0; i--) {
+        var rect = nodes[i].getBoundingClientRect();
+        if (rect.top <= thresholdY) {
+          nodes[i].classList.add('is-revealed');
+          nodes.splice(i, 1);
+        }
+      }
+    }
 
     if (reducedMotion || !('IntersectionObserver' in window)) {
       nodes.forEach(function (n) { n.classList.add('is-revealed'); });
@@ -876,9 +1109,16 @@
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    }, { threshold: 0.04, rootMargin: '0px 0px -20px 0px' });
 
     nodes.forEach(function (n) { obs.observe(n); });
+
+    // Immediate & hash-jump safety pass so nothing ever stays hidden
+    revealVisibleOrPassed();
+    window.addEventListener('scroll', revealVisibleOrPassed, { passive: true });
+    window.addEventListener('hashchange', function () {
+      setTimeout(revealVisibleOrPassed, 60);
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -887,6 +1127,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     initThemeToggle();
     initNavigation();
+    initFloatingDock();
     initStarlightCanvas();
     initGalleryAndSwitcher();
     initPointerDepth();

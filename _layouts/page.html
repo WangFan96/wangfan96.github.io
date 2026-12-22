@@ -2,8 +2,15 @@
 layout: default
 ---
 
+{% assign header_path = page.header-img | default: site.header-img %}
+{% if header_path contains 'img/VanGogh/' %}
+  {% assign header_webp = header_path | replace: 'img/VanGogh/', 'img/VanGogh-webp/' | replace: '.jpg', '.webp' %}
+{% else %}
+  {% assign header_webp = header_path %}
+{% endif %}
+
 <section class="page-hero">
-  <div class="page-hero__bg" style="background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}')"></div>
+  <div class="page-hero__bg" style="background-image: url('{{ site.baseurl }}/{{ header_webp }}'), url('{{ site.baseurl }}/{{ header_path }}')"></div>
   <div class="page-hero__scrim"></div>
   <div class="atelier-container page-hero__content">
     {% if page.eyebrow %}

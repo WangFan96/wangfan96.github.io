@@ -4,11 +4,17 @@ layout: default
 
 {% assign words = content | strip_html | size %}
 {% assign read_mins = words | divided_by: 360 | plus: 1 %}
+{% assign header_path = page.header-img | default: site.header-img %}
+{% if header_path contains 'img/VanGogh/' %}
+  {% assign header_webp = header_path | replace: 'img/VanGogh/', 'img/VanGogh-webp/' | replace: '.jpg', '.webp' %}
+{% else %}
+  {% assign header_webp = header_path %}
+{% endif %}
 
 <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
 
 <header class="page-hero page-hero--post">
-  <div class="page-hero__bg" style="background-image: url('{{ site.baseurl }}/{% if page.header-img %}{{ page.header-img }}{% else %}{{ site.header-img }}{% endif %}')"></div>
+  <div class="page-hero__bg" style="background-image: url('{{ site.baseurl }}/{{ header_webp }}'), url('{{ site.baseurl }}/{{ header_path }}')"></div>
   <div class="page-hero__scrim"></div>
   <div class="atelier-container page-hero__content">
     {% if page.tags and page.tags.size > 0 %}
@@ -65,3 +71,25 @@ layout: default
     </div>
   </div>
 </article>
+
+{% if page.catalog %}
+<!-- Mobile Bottom-Sheet TOC Drawer -->
+<div class="toc-sheet" id="toc-sheet" aria-hidden="true" role="dialog" aria-modal="true" aria-label="文章目录">
+  <div class="toc-sheet__backdrop" data-toc-close></div>
+  <div class="toc-sheet__panel">
+    <div class="toc-sheet__handle" aria-hidden="true"></div>
+    <div class="toc-sheet__header">
+      <p class="post-toc__title" style="margin: 0;">文章目录 · Contents</p>
+      <button type="button" class="nav-icon-btn" data-toc-close aria-label="关闭目录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="toc-sheet__body">
+      <ul class="post-toc__list" id="mobile-toc-list"></ul>
+    </div>
+  </div>
+</div>
+{% endif %}
